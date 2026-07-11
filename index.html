@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEE Roadmap Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="floating-orb orb1"></div>
+  <div class="floating-orb orb2"></div>
+  <div class="floating-orb orb3"></div>
+
+  <header class="topbar">
+    <div>
+      <h1>JEE Roadmap Tracker</h1>
+      <p class="subtitle">Dark, animated, roadmap-based study dashboard</p>
+    </div>
+    <div class="header-actions">
+      <button id="exportBtn">Export JSON</button>
+      <button id="resetBtn" class="danger">Reset Data</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <div class="hero-left">
+        <h2>Current Progress</h2>
+        <div class="progress-ring-wrap">
+          <div class="progress-ring" id="overallRing">
+            <div class="ring-inner">
+              <span id="overallPercent">0%</span>
+              <small>Overall</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="label">Days Left</span>
+            <strong id="daysLeft">--</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Chapters Done</span>
+            <strong id="chaptersDone">0/0</strong>
+          </div>
+          <div class="stat">
+            <span class="label">DPP Done</span>
+            <strong id="dppDone">0</strong>
+          </div>
+          <div class="stat">
+            <span class="label">PYQs Done</span>
+            <strong id="pyqDone">0</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Tests Taken</span>
+            <strong id="testsDone">0</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Weekly Revisions</span>
+            <strong id="weeklyRevisions">0</strong>
+          </div>
+        </div>
+
+        <div class="warning-box" id="warningBox">
+          <strong>Daily Warning:</strong>
+          <span id="warningText">Stay consistent and complete today’s tasks.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Roadmap Month Planner</h2>
+        <select id="monthSelect"></select>
+      </div>
+
+      <div class="subject-grid">
+        <div class="subject-card">
+          <h3>Physics Chapters</h3>
+          <div id="physicsChapters" class="chapter-list"></div>
+        </div>
+
+        <div class="subject-card">
+          <h3>Maths Chapters</h3>
+          <div id="mathChapters" class="chapter-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Daily Tracker</h2>
+        <button id="addDayLogBtn">Add Day Log</button>
+      </div>
+
+      <div class="daily-grid">
+        <div class="input-card">
+          <label>Date</label>
+          <input type="date" id="logDate" />
+        </div>
+        <div class="input-card">
+          <label>Lectures Attended</label>
+          <input type="number" id="lecturesInput" min="0" value="0" />
+        </div>
+        <div class="input-card">
+          <label>DPP Completed</label>
+          <input type="number" id="dppInput" min="0" value="0" />
+        </div>
+        <div class="input-card">
+          <label>PYQs Completed</label>
+          <input type="number" id="pyqInput" min="0" value="0" />
+        </div>
+        <div class="input-card">
+          <label>Tests Taken</label>
+          <input type="number" id="testsInput" min="0" value="0" />
+        </div>
+        <div class="input-card">
+          <label>Weekly Revision Done?</label>
+          <select id="revisionInput">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="note-row">
+        <textarea id="dailyNote" placeholder="Write today’s focus, mistake pattern, backlog, or weak chapter..."></textarea>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Lectures</th>
+              <th>DPP</th>
+              <th>PYQs</th>
+              <th>Tests</th>
+              <th>Revision</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="dailyLogTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Mock Test Analyzer</h2>
+      </div>
+
+      <div class="mock-form">
+        <div class="input-card">
+          <label>Mock Date</label>
+          <input type="date" id="mockDate" />
+        </div>
+        <div class="input-card">
+          <label>Score</label>
+          <input type="number" id="scoreInput" min="0" value="0" />
+        </div>
+        <div class="input-card">
+          <label>Accuracy (%)</label>
+          <input type="number" id="accuracyInput" min="0" max="100" value="0" />
+        </div>
+        <div class="input-card">
+          <label>Conceptual Errors</label>
+          <input type="number" id="conceptErrors" min="0" value="0" />
+        </div>
+        <div class="input-card">
+          <label>Calculation Errors</label>
+          <input type="number" id="calcErrors" min="0" value="0" />
+        </div>
+        <div class="input-card">
+          <label>Silly Mistakes</label>
+          <input type="number" id="sillyErrors" min="0" value="0" />
+        </div>
+        <div class="input-card">
+          <label>Time Errors</label>
+          <input type="number" id="timeErrors" min="0" value="0" />
+        </div>
+      </div>
+
+      <textarea id="mockNote" placeholder="What went wrong? Which chapters, question types, or timings caused trouble?"></textarea>
+      <button id="addMockBtn">Save Mock Analysis</button>
+
+      <div class="chart-box">
+        <canvas id="scoreChart" width="900" height="320"></canvas>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>Concept</th>
+              <th>Calc</th>
+              <th>Silly</th>
+              <th>Time</th>
+              <th>Insight</th>
+            </tr>
+          </thead>
+          <tbody id="mockTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
